@@ -126,8 +126,6 @@ Como resultado se obtuvieron los archivos de ensamblador, objeto y el ejecutable
 ---
 Se cumplió el objetivo planteado en la practica haciendo todo el proceso yendo el aprendizaje de manejar la Shell hasta poder ejecutar un programa en ensamblador usando la herramienta NASM 
 
-Trabajar con 
-
 ### Conclusiones 
 ---
 El aprendizaje obtenido en términos generales fue el repaso de los conocimientos básicos que se debe tener para manejar una distribución Linux, (por lo menos en términos de manejar la Shell correctamente) además de saber cual es la manera correcta para acondicionar un entorno de trabajo en este sistema operativo y saber como compilar y ejecutar en código en lenguaje ensamblador
