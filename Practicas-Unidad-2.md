@@ -514,3 +514,91 @@ El código realiza una operación matemática simple y muestra el resultado en l
 
 
 </details>
+
+
+<details>
+    <summary>Practica 5 - Multiplicación</summary>
+
+## Resumen
+---
+Se hace un explicación detallada sobre la operación básica multiplicación en ensamblador 
+
+
+## Objetivo
+---
+Realizar la operación aritmética multiplicación en lenguaje ensamblador
+
+
+## Introducción
+---
+A continuación el desglose del código en ensamblador necesario para realizar multiplicación en ensamblador, con el objetivo de aprender una de las operaciones aritméticas básica que además es vital conocer el proceso pues las operaciones aritméticas básicas (multiplicación) son recurrentes en el mundo del desarrollo de software
+
+
+## Metodología
+---
+Comencemos desglosando el siguiente código paso a paso:
+```ASSEMBLER
+section .bss ;
+    resultado resb 1 ; reservamos un byte
+
+section .text
+
+global _start
+
+_start:
+
+mov ax, 3
+mov bx, 2
+
+
+mul cx ; el resultado se guarda en ax
+
+add ax, 48
+mov [resultado], ax
+
+mov eax, 4
+mov ebx, 1
+mov ecx, resultado
+mov edx, 1
+int 0x80
+
+
+mov eax, 1
+mov ebx, 0
+int 0x80
+```
+
+Para comenzar, se declara una sección de variables no inicializadas utilizando la sintaxis ".bss". Dentro de esta sección, se reserva un byte de memoria utilizando la directiva "resb" y se le asigna el nombre "resultado".
+
+A continuación, se declara la sección de código utilizando la sintaxis ".text" y se define el punto de entrada global "_start".
+
+En la sección "_start", se realizan algunas operaciones matemáticas. En primer lugar, se mueve el valor 3 al registro "ax" y el valor 2 al registro "bx". Luego, se utiliza la instrucción "mul" para multiplicar los valores en "ax" y "bx" y guardar el resultado en "ax".
+
+Después, se le suma el valor 48 al registro "ax". Este valor se utiliza para convertir el resultado en un carácter ASCII.
+
+A continuación, se almacena el valor de "ax" en la ubicación de memoria reservada anteriormente para "resultado" utilizando la instrucción "mov".
+
+Se utiliza la función de sistema "write" para mostrar el valor almacenado en "resultado" en la pantalla. Para ello, se asigna el valor 4 al registro "eax", el valor 1 al registro "ebx", la dirección de memoria de "resultado" al registro "ecx" y el valor 1 al registro "edx". La instrucción "int 0x80" se utiliza para llamar al servicio de interrupción del kernel para realizar la acción de escritura en pantalla.
+
+Finalmente, se utiliza la función de sistema "exit" para salir del programa. Esto se logra moviendo el valor 1 al registro "eax", el valor 0 al registro "ebx" y llamando a la interrupción del kernel "int 0x80".
+
+
+## Resultados
+---
+Este código en ensamblador muestra una forma básica de realizar operaciones aritméticas simples y escribir el resultado en la salida estándar del sistema.
+
+## Análisis
+---
+El código reserva un byte de memoria y utiliza instrucciones propias de ensamblador para realizar una multiplicación y convertir el resultado en un carácter ASCII. Luego, el valor se muestra en la pantalla utilizando la función de sistema "write". Finalmente, el programa finaliza utilizando la función de sistema "exit". 
+
+
+## Conclusiones
+---
+En resumen, el código de esta practica realiza una operación matemática simple y muestra el resultado en la pantalla. Es un ejemplo básico de como realizar una multiplicación
+
+## Referencias
+---
+*Assembly Programming Tutorial. (s. f.). https://www.tutorialspoint.com/assembly_programming/index.htm*
+
+ 
+</details>
