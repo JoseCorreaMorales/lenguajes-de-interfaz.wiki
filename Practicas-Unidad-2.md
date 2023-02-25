@@ -244,11 +244,16 @@ El fin de realizar este práctica recae en asimilar como es que funciona la arqu
 ---
 Para lograr un medio sumador en Minecraft es necesario seguir el siguiente esquema el cual esta formado por dos partes:
 
+
+![medsum](https://user-images.githubusercontent.com/111895510/221341063-cc547aad-63b6-4ca0-8ce0-dd2a66b7f7f1.jpg)
+
+
+
 1. Una pueta lógica XOR
 2. Una pueta lógica AND
 ----------------
 
-![xd](https://www.google.com/url?sa=i&url=https%3A%2F%2Fcompilandoconocimiento.com%2F2017%2F06%2F13%2Fsumador-y-restador%2F&psig=AOvVaw2skRFBgweNz0xCHCnQd2TM&ust=1677390439112000&source=images&cd=vfe&ved=0CBAQjRxqFwoTCMCR3Lv8r_0CFQAAAAAdAAAAABAD)
+
 
 Materiales |
 |:--- | 
