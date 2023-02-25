@@ -434,3 +434,83 @@ Este código en ensamblador muestra una forma básica de realizar operaciones ar
 
 </details>
 
+
+
+<details>
+    <summary>Practica 4 - Resta</summary>
+
+## Resumen
+---
+Se hace un explicación detallada sobre la operación básica resta en ensamblador 
+
+
+## Objetivo
+---
+Realizar la operación aritmética resta en lenguaje ensamblador
+
+
+## Introducción
+---
+A continuación el desglose del código en ensamblador necesario para realizar resta en ensamblador, con el objetivo de aprender una de las operaciones aritméticas básica que además es vital conocer el proceso ya que las operaciones aritméticas básicas (resta) son recurrentes en el mundo del desarrollo de software
+
+## Metodología
+---
+Comencemos desglosando el siguiente código paso a paso:
+```ASSEMBLER
+section .data
+resultado db "El resultado es: ", 10, 0
+
+num1 db 5
+mun2 db 20
+
+section .text
+
+global _start
+
+_start:
+
+mov al, mun1
+sub al, num2
+
+add al, 48
+
+mov edx, 17 
+mov ecx, resultado
+mov ebx, 1
+mov eax, 4
+int 0x80
+
+mov eax, 1
+xor ebx, abx
+int 0x80
+```
+
+Primero, se definen las variables de datos en la sección .data. La variable resultado es una cadena de caracteres que se utilizará para imprimir el resultado en la pantalla, mientras que las variables num1 y num2 son variables que contienen los valores 5 y 20, respectivamente.
+
+En la sección .text, se define el punto de entrada _start, que marca el comienzo del código del programa. El código en sí comienza moviendo el valor de num1 a al, el registro más bajo de 8 bits en la CPU, y luego se resta el valor de num2 a al. Esto se hace para realizar la operación matemática de sustracción.
+
+Luego, se agrega 48 a al. Esto se hace para convertir el resultado de la operación en un valor ASCII que se puede imprimir en la pantalla.
+
+Luego se mueven los valores de las variables resultado, 1 y 17 a los registros ecx, ebx y edx, respectivamente. La variable resultado se mueve a ecx para que se pueda imprimir en la pantalla, mientras que 1 se mueve a ebx para indicar que la salida se enviará a la pantalla. 17 se mueve a edx para indicar la longitud de la cadena que se va a imprimir.
+
+Finalmente, se realiza una llamada al sistema (int 0x80) para imprimir la cadena en la pantalla. Luego, el programa sale del programa llamando a la función exit del sistema.
+
+## Resultados
+---
+Este código en ensamblador muestra una forma básica de realizar operaciones aritméticas simples y escribir el resultado en la salida estándar del sistema.
+
+## Análisis
+---
+El código realiza una operación matemática simple y muestra el resultado en la pantalla. En el código se definen las variables de datos, se realiza la operación de resta, luego se convierte el resultado en un valor ASCII, se mueven los valores de las variables a los registros correspondientes y se llama a la función del sistema para imprimir la cadena en la pantalla. El programa luego sale llamando a la función exit del sistema.
+
+## Conclusiones
+---
+ En conclusión, este código puede ser utilizado como base para programas más complejos que realizan cálculos aritméticos y entrada/salida de datos, es importante tomar en cuenta la posición de cada numero en la tabla de números ASCII para que la operación arroje el resultado correcto.
+
+
+## Referencias
+---
+*Assembly Programming Tutorial. (s. f.). https://www.tutorialspoint.com/assembly_programming/index.htm*
+
+
+</details>
