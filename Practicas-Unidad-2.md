@@ -223,3 +223,122 @@ el aprendizaje obtenido a través de este ejemplo es la comprensión básica de 
 
 
 </details>
+
+
+<details>
+    <summary>Practica 2 - Medio sumador en Minecraft</summary>
+    
+## Resumen
+---
+Básicamente con el fin de realizar un medio sumando se expondrá los pasos mas importante para realizarse en Minecraft comentando el plan para realizarse, mostrando el resultados del funcionamiento y comentar las particularidad del los materiales de Minecraft para obtener el medio sumando
+
+## Objetivo 
+---
+Implementar un medio sumador utilizando los elementos que *Minecraft* proporciona, este medio sumador debe tener la capacidad de realizar la suma de dos dígitos binarios y de salida debemos observar la suma de ambos bits así como el acarreo, para esto se utilizara el modo *creativo* que proporciona el juego.
+
+## Introducción 
+---
+El fin de realizar este práctica recae en asimilar como es que funciona la arquitectura de un procesador en base a puertas lógicas y su relación con el lenguaje ensamblador
+
+## Metodología
+---
+Para lograr un medio sumador en Minecraft es necesario seguir el siguiente esquema el cual esta formado por dos partes:
+
+1. Una pueta lógica XOR
+2. Una pueta lógica AND
+----------------
+
+Materiales |
+|:--- | 
+|Bloques cualquiera|
+|Palancas|
+|Polvo de redstone|
+|Lampara de redstone|
+|Antorcha de redstone|
+## El plan
+
+### El paso de energía
+
+El objetivo es replicar el diagrama anterior, para ello se usara el *polvo de restone* como las lineas conductoras de energia por donde puede o no pasar energia, es decir un 0 o un 1, esto emulara ese efecto de el paso o no de corriente lo que lleva al siguiete punto.
+
+### Entradas A y B
+
+El diagrama consta de dos entradas de energía, para lograr esto en Minecraft se emplearan las palancas de Minecraft, estas funcionan como un especia de Switch lo que resulta útil para emular el poder encender o apagar el paso de energía 
+
+### Transportar la corriente por todo el circuito
+
+Ya se tiene los caminos, se necesita trasportar y direccionar esa *"corriente"* por todos los caminos, para esto serán necesarias las antorchas de redstone ya que en Minecraft la manera en la que se transportara esta "corriente" que se se quiere emular es dicho de manera sencilla como si incendiáramos el polvo de redstone y nos ayudáramos de darle dirección a ese fuego ("corriente") con las antorchas de redstone
+
+### Las puertas lógica AND y XOR 
+La idea es conseguir las salidas de las tablas de verdad de cada puerta lógica
+
+**Para la AND**
+A |B | Q|
+|:--- |:--- |:--- |
+|   0    |     0      |   **0**    |        
+|   0    |     1      |   **0**   | 
+|    1   |      0     |    **0**   | 
+|     1  |      1     |    **1**   | 
+
+**Para la XOR**
+A |B | Q|
+|:--- |:--- |:--- |
+|    0   |     0      |    **0**   |        
+|    0   |       1    |   **1**    | 
+|   1    |      0     |   **1**    | 
+|     1  |     1      |    **1**   | 
+
+Es decir se quiere que se incendie al accionar el switch y al hacer lo contrario *"apagar"* el incendio, realmente ya se tiene todo lo que se necesita lo única que hace falta es colocar las antorchas de redstone de manera estratégica 
+
+### Para la AND
+
+### IMPORTANTE:
+### ```La antorcha de redstone funciona a priori como un inversos de la señal y pueta NOT en base a esto se deberán colocar estratégicamente```
+
+Es cuestión de seguir las *"líneas"* representadas del diagrama y para ayudarnos a dirigir la corriente y emular la decisión empleando las antorchas 
+
+Para la compuerta and quedaría de la siguiente manera:
+
+
+Como se puede observar en la imagen interior se le a dado "corriente" en los switch pero tomando en cuenta la nota previa al ser inversor de la señal ambas han sido invertidas, esto da como resultado que la salida sea una antorcha encendida, en otras palabras se a conseguido hacer la decisión lógica 1 y 1 = 1, es decir **¡se ha hecho una puerta AND a base inversión de la señal ósea un "NOT"!**
+
+
+### Para la XOR
+
+Para la compuerta XOR se sigue exactamente el mismo razonamiento, esta quedaría de la siguiente manera:
+
+
+El funcionamiento es este caso:
+
+Del lado A se le a dado corriente y del B no, **pero** a pesar de que se vea la antorcha del lado derecho iluminada la que realmente hace accionar la rampara de redstone es la del lado B
+
+En resumen, se realizo una cadena de inversiones de señales entre varias antorchas en el camino.
+
+
+
+## Resultados
+---
+Se obtuvo un medio sumador a base de usar redstone en Minecraft
+
+
+## Análisis
+---
+Las puertas lógicas y el lenguaje ensamblador están muy relacionados en el funcionamiento de los procesadores pues as puertas lógicas son la base fundamental de la arquitectura del procesador, mientras que el lenguaje ensamblador es la herramienta que permite aprovechar al máximo su potencial, en este caso se realizaron dos de esas compuertas lógicas que forman parte de la arquitectura del procesador
+
+
+## Conclusiones 
+---
+Las puertas lógicas resultan ser componentes fundamentales en un procesador, ya que permiten realizar operaciones lógicas y aritméticas a nivel de 0 y 1, lo que a su vez permite la ejecución de programas y procesamiento de datos. Cada puerta lógica tiene una función específica
+
+En conjunto, las puertas lógicas forman los circuitos digitales que procesan la información dentro del procesador. La combinación de estas puertas en circuitos más complejos permite realizar operaciones más sofisticadas, como sumas, restas, multiplicaciones y divisiones.
+
+Esto es al final donde terminan las instrucciones no solo de lenguajes de alto nivel sino también las instrucciones de lenguaje ensamblador incluso este ultimo con una relación mas intima ya que es un lenguaje de bajo nivel que su principal función es programar procesadores. A diferencia de los lenguajes de programación de alto nivel, el lenguaje ensamblador trabaja directamente con las instrucciones que ejecuta el procesador, y por lo tanto requiere un conocimiento detallado de la arquitectura y funcionamiento del procesador y esto se traduce una vez mas en puertas lógicas como las construidas en esta practica. 
+
+
+
+## Referencias
+---
+*J. (2022, 29 noviembre). Guide to Redstone. Microsoft Learn. https://learn.microsoft.com/en-us/minecraft/creator/documents/redstoneguide*
+
+*Cordeiro, J. (2021, 5 octubre). Engineering with Redstone in Minecraft. dummies. https://www.dummies.com/article/home-auto-hobbies/games/online-games/minecraft/engineering-with-redstone-in-minecraft-168907/*
+</details>
