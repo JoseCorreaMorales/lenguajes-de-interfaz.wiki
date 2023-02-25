@@ -602,3 +602,59 @@ En resumen, el código de esta practica realiza una operación matemática simpl
 
  
 </details>
+
+
+
+<details>
+    <summary>Practica 6 - División</summary>
+
+## Resumen
+---
+Se hace un explicación detallada sobre la operación básica división en ensamblador 
+
+
+## Objetivo
+---
+Realizar la operación aritmética división en lenguaje ensamblador
+
+
+## Introducción
+---
+A continuación el desglose del código en ensamblador necesario para realizar división en ensamblador, con el objetivo de aprender una de las operaciones aritméticas básica que además es vital conocer el proceso pues las operaciones aritméticas básicas (división) son recurrentes en el mundo del desarrollo de software
+
+
+## Metodología
+---
+Como primer paso se reserva un byte de memoria utilizando la directiva "resb" y se le asigna el nombre "resultado" en la sección ".bss".
+
+Después, se declara la sección de código utilizando la sintaxis ".text" y se define el punto de entrada global "_start".
+
+En la sección "_start", se realizan algunas operaciones matemáticas. En primer lugar, se mueve el valor 2 al registro "bx" y el valor 8 al registro "ax". Luego, se utiliza la instrucción "div" para dividir los valores en "ax" y "bx". El cociente se almacena en "ax" y el resto en "dx".
+
+Luego, se le suma el valor 48 al registro "ax". Este valor se utiliza para convertir el resultado en un carácter ASCII.
+
+Además se almacena el valor de "ax" en la ubicación de memoria reservada anteriormente para "resultado" utilizando la instrucción "mov".
+
+Se utiliza la función de sistema "write" para mostrar el valor almacenado en "resultado" en la pantalla. Para esto, se asigna el valor 4 al registro "eax", el valor 1 al registro "ebx", la dirección de memoria de "resultado" al registro "ecx" y el valor 1 al registro "edx"
+
+Para finalizar, se utiliza la función de sistema "exit" para salir del programa. Esto se logra moviendo el valor 1 al registro "eax", el valor 0 al registro "ebx" y llamando a la interrupción del kernel "int 0x80".
+## Resultados
+---
+En terminos simples, el código reserva un byte de memoria y utiliza instrucciones de ensamblador para realizar una operación matemática y convertir el resultado en un carácter ASCII. Luego, el valor se muestra en la pantalla utilizando la función de sistema "write". Finalmente, el programa finaliza utilizando la función de sistema "exit"
+
+
+## Análisis
+---
+
+
+## Conclusiones
+---
+En resumen, el código de esta practica realiza una operación matemática simple y muestra el resultado en la pantalla. Es un ejemplo básico de como realizar una división 
+
+
+## Referencias
+---
+*Assembly Programming Tutorial. (s. f.). https://www.tutorialspoint.com/assembly_programming/index.htm*
+
+ 
+</details>
