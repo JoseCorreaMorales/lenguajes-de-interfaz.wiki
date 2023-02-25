@@ -342,3 +342,95 @@ Esto es al final donde terminan las instrucciones no solo de lenguajes de alto n
 
 *Cordeiro, J. (2021, 5 octubre). Engineering with Redstone in Minecraft. dummies. https://www.dummies.com/article/home-auto-hobbies/games/online-games/minecraft/engineering-with-redstone-in-minecraft-168907/*
 </details>
+
+
+
+<details>
+    <summary>Practica 3 - Suma</summary>
+
+## Resumen
+---
+Se hace un explicación detallada sobre la operación básica suma en ensamblador 
+
+## Objetivo
+---
+Realizar la operación aritmética suma en lenguaje ensamblador
+
+
+## Introducción
+---
+A continuación el desglose del código en ensamblador necesario para realizar sumas en ensamblador, con el objetivo de aprender una de las operaciones aritméticas básica que además es vital conocer el proceso ya que las operaciones aritméticas básicas (suma) son recurrentes en el mundo del desarrollo de software
+
+
+## Metodología
+---
+
+Comencemos desglosando el siguiente código paso a paso:
+
+```ASSEMBLER
+section .data
+    resultado db '0' ; Define un Byte, que se inicializa en 0
+
+
+section .text
+    global _start
+
+_start:
+
+MOV eax, 2  ;eax = 2
+MOV ebx, 3 ; ebx = 3
+add eax, ebx ; el resultado se guarda en eax, (el primero) aquí eax vale 5
+add eax, 48   ; 48 es 0 en ASCCI 
+MOV [resultado], eax ;sobre escribiendo el valor tal cual de registro
+
+
+; Escribiendo el resultado
+MOV eax, 4
+MOV ebx, 1
+MOV edx, resultado
+MOV edx, 1 ; cuantos bytes vamos a imprimir
+int 0x80
+
+
+; Terminado el programa, un return 0
+mov eax, 1
+MOV ebx, 0
+int 0x80
+```
+
+En la sección .data, se define una variable 'resultado' que se inicializa en 0.
+
+En la sección .text, el punto de entrada del programa se define como '_start', que es un símbolo global.
+
+El primer bloque de código dentro de '_start' mueve el valor 2 al registro EAX y el valor 3 al registro EBX.
+
+Luego, se agrega el valor en EBX al valor en EAX y se almacena el resultado nuevamente en EAX. En este punto, EAX contiene el valor 5.
+
+Luego, se agrega 48 al valor en EAX, lo que representa el carácter '0' en ASCII. Esto se hace para convertir el valor numérico en un carácter ASCII para que se pueda imprimir.
+
+El resultado final se almacena en la variable 'resultado' que se define en la sección .data.
+
+Luego, se usa la llamada al sistema de Linux para imprimir el resultado almacenado en 'resultado'. Primero, se mueve el valor 4 al registro EAX para indicar que la llamada al sistema es para escribir en la salida estándar. Luego, se mueve el valor 1 al registro EBX para indicar que la salida se escribirá en stdout. A continuación, se mueve la dirección de memoria de la variable 'resultado' al registro EDX y se mueve el valor 1 al registro ECX para indicar que se imprimirá solo un byte. Finalmente, se realiza la llamada al sistema con 'int 0x80', lo que desencadena la impresión del resultado en la salida estándar.
+
+Por último, se utiliza una llamada al sistema para terminar el programa. Se mueve el valor 1 al registro EAX para indicar que la llamada al sistema es para salir del programa. Luego, se mueve el valor 0 al registro EBX para indicar que el programa terminó sin errores. Finalmente, se realiza la llamada al sistema con 'int 0x80', lo que termina el programa.
+
+
+
+## Resultados
+---
+Este código en ensamblador muestra una forma básica de realizar operaciones aritméticas simples y escribir el resultado en la salida estándar del sistema.
+
+## Análisis
+---
+ En primer lugar, se inicializa una variable 'resultado' en 0 en la sección de datos. Luego, en la sección de texto, se suman los valores 2 y 3, se agrega 48 (valor ASCII de 0) para convertir el número en un carácter ASCII y se guarda en la variable 'resultado'. Posteriormente, se utiliza la llamada al sistema para imprimir el resultado en la pantalla. Finalmente, se utiliza la llamada al sistema para terminar el programa. 
+
+## Conclusiones
+--- 
+ En conclusión, este código puede ser utilizado como base para programas más complejos que realizan cálculos aritméticos y entrada/salida de datos, es importante tomar en cuenta la posición de cada numero en la tabla de números ASCII para que la operación arroje el resultado correcto.
+
+## Referencias
+---
+*Assembly Programming Tutorial. (s. f.). https://www.tutorialspoint.com/assembly_programming/index.htm*
+
+</details>
+
