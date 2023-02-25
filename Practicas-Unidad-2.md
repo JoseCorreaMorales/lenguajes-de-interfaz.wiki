@@ -248,6 +248,8 @@ Para lograr un medio sumador en Minecraft es necesario seguir el siguiente esque
 2. Una pueta lógica AND
 ----------------
 
+![xd](https://www.google.com/url?sa=i&url=https%3A%2F%2Fcompilandoconocimiento.com%2F2017%2F06%2F13%2Fsumador-y-restador%2F&psig=AOvVaw2skRFBgweNz0xCHCnQd2TM&ust=1677390439112000&source=images&cd=vfe&ved=0CBAQjRxqFwoTCMCR3Lv8r_0CFQAAAAAdAAAAABAD)
+
 Materiales |
 |:--- | 
 |Bloques cualquiera|
@@ -259,7 +261,7 @@ Materiales |
 
 ### El paso de energía
 
-El objetivo es replicar el diagrama anterior, para ello se usara el *polvo de restone* como las lineas conductoras de energia por donde puede o no pasar energia, es decir un 0 o un 1, esto emulara ese efecto de el paso o no de corriente lo que lleva al siguiete punto.
+El objetivo es replicar el diagrama anterior, para ello se usara el *polvo de restone* como las líneas conductoras de energía por donde puede o no pasar energia, es decir un 0 o un 1, esto emulara ese efecto de el paso o no de corriente lo que lleva al siguiente punto.
 
 ### Entradas A y B
 
@@ -297,8 +299,9 @@ Es decir se quiere que se incendie al accionar el switch y al hacer lo contrario
 
 Es cuestión de seguir las *"líneas"* representadas del diagrama y para ayudarnos a dirigir la corriente y emular la decisión empleando las antorchas 
 
-Para la compuerta and quedaría de la siguiente manera:
+Para la compuerta **and** quedaría de la siguiente manera:
 
+![2023-02-19_21 23 00](https://user-images.githubusercontent.com/111895510/221340970-2d770825-b66a-43dd-9e09-db8a93ca3a56.png)
 
 Como se puede observar en la imagen interior se le a dado "corriente" en los switch pero tomando en cuenta la nota previa al ser inversor de la señal ambas han sido invertidas, esto da como resultado que la salida sea una antorcha encendida, en otras palabras se a conseguido hacer la decisión lógica 1 y 1 = 1, es decir **¡se ha hecho una puerta AND a base inversión de la señal ósea un "NOT"!**
 
@@ -306,6 +309,7 @@ Como se puede observar en la imagen interior se le a dado "corriente" en los swi
 ### Para la XOR
 
 Para la compuerta XOR se sigue exactamente el mismo razonamiento, esta quedaría de la siguiente manera:
+![2023-02-19_21 48 46](https://user-images.githubusercontent.com/111895510/221341005-d60feedc-36e6-4e13-a283-c0fbe6013f62.png)
 
 
 El funcionamiento es este caso:
@@ -319,6 +323,7 @@ En resumen, se realizo una cadena de inversiones de señales entre varias antorc
 ## Resultados
 ---
 Se obtuvo un medio sumador a base de usar redstone en Minecraft
+![2023-02-19_21 15 46](https://user-images.githubusercontent.com/111895510/221340914-336af606-fcdf-4f7e-8ef5-60372a8a0c49.png)
 
 
 ## Análisis
