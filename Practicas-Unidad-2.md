@@ -668,3 +668,92 @@ En resumen, el código de esta practica realiza una operación matemática simpl
 
  
 </details>
+
+
+<details>
+    <summary>Practica 7 - Desplazamiento a la izquierda</summary>
+
+## Resumen
+---
+Se estudio el tema desplazamiento de  bits en lenguaje ensamblador
+
+
+## Objetivo
+---
+El objetivo de este programa es demostrar el uso de registros, desplazamientos y operaciones aritméticas en lenguaje ensamblador para realizar operaciones simples y mostrar el resultado en la salida estándar.
+
+## Introducción
+---
+En esta practica se ha hablado sobre el código de un programa en lenguaje ensamblador para mostrar en la salida estándar el valor ASCII de un número multiplicado por dos y sumado a 48, así como sobre el tema de desplazamiento en lenguaje ensamblador.
+
+## Metodología
+---
+Descripción paso a paso del desarrollo de la práctica de el siguiente código:
+
+```python
+section .text
+    global _start
+
+_start:
+
+
+mov ebx, 2
+shl ebx, 1  ; desplazamiento a la izquierda de un bit
+
+add ebx, 48
+mov [resultado], abx
+
+mov eax, 4
+mov ebx, 1
+mov ecx, resultados
+mov edx, 1
+int 0x80
+
+mov eax, 1
+mov ebx, 0
+int 0x80
+```
+
+La sección .bss se utiliza para declarar una variable llamada "resultado" que es de un byte de longitud. Esta variable será utilizada para almacenar el resultado final del programa.
+
+La sección .text contiene el código ejecutable del programa. La etiqueta "_start" indica el punto de entrada del programa.
+
+En la primera línea del código, se carga el valor 2 en el registro ebx y se realiza un desplazamiento a la izquierda de un bit. Esto multiplica el valor de ebx por dos, lo que significa que el valor de ebx es ahora 4.
+
+En la línea siguiente, se le suma 48 al valor de ebx. 48 es el valor ASCII del carácter '0'. Esto convierte el valor de ebx en su representación ASCII.
+
+A continuación, se almacena el valor de ebx en la variable "resultado".
+
+Las siguientes cuatro líneas de código utilizan la función de sistema "write" para imprimir el valor de la variable "resultado" en la salida estándar. Primero se carga el valor 4 en el registro eax para indicar que se utilizará la función "write". Luego se carga el valor 1 en el registro ebx para indicar que la salida estándar se utilizará como destino. En el registro ecx se carga la dirección de memoria de la variable "resultado" y en edx se carga el valor 1 para indicar que se imprimirá un solo byte.
+
+Finalmente, se utiliza la función de sistema "exit" para salir del programa. Se carga el valor 1 en el registro eax para indicar que se utilizará la función "exit", se carga el valor 0 en el registro ebx para indicar que el programa terminó sin errores y se llama a la función de sistema con la instrucción "int 0x80".
+## Resultados
+---
+La salida del código sería un solo byte que representa el valor ASCII del número 4 multiplicado por dos y sumado a 48, que es el resultado de la operación realizada en la línea 6 del código.
+
+En particular, la salida sería el carácter '8', ya que 4 multiplicado por 2 es 8 y su valor ASCII es 56 (48 + 8). Como la variable "resultado" es de un solo byte, solo se imprime el valor menos significativo de 56, que es el carácter '8'.
+
+## Análisis
+---
+##### **Parte a resaltar**
+La línea "shl ebx, 1" es una instrucción en lenguaje ensamblador que realiza una operación de desplazamiento a la izquierda (shift left) en el valor del registro EBX.
+
+La operación de desplazamiento a la izquierda mueve los bits de un valor hacia la izquierda en una cantidad determinada de posiciones, y rellena los bits menos significativos con ceros. En este caso, se está desplazando el valor del registro EBX en una posición a la izquierda, lo que equivale a multiplicar el valor de EBX por dos.
+
+Después de ejecutar esta instrucción, el valor del registro EBX se ha multiplicado por dos y se ha almacenado en el registro EBX nuevamente. En otras palabras, el resultado de la operación "shl ebx, 1" es que el registro EBX contiene ahora el valor original multiplicado por dos.
+
+
+## Conclusiones
+---
+En conclusión, el desplazamiento en lenguaje ensamblador es una operación fundamental que permite mover bits en un registro o memoria en una o varias posiciones hacia la izquierda o derecha.
+
+Esta operación es útil para realizar multiplicaciones o divisiones rápidas por potencias de dos, así como para acceder a secciones específicas de registros o memoria.
+
+Sin embargo, es importante tener en cuenta que el desplazamiento también puede causar la pérdida de bits, por lo que es necesario considerar el tamaño y la precisión de los datos. Además, el uso excesivo de desplazamientos puede dificultar la legibilidad del código, por lo que se recomienda utilizarlos con moderación y en situaciones apropiadas.
+
+
+## Referencias
+---
+*Assembly Programming Tutorial. (s. f.). https://www.tutorialspoint.com/assembly_programming/index.htm*
+
+</details>
