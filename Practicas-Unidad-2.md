@@ -757,3 +757,75 @@ Sin embargo, es importante tener en cuenta que el desplazamiento también puede 
 *Assembly Programming Tutorial. (s. f.). https://www.tutorialspoint.com/assembly_programming/index.htm*
 
 </details>
+
+
+<details>
+    <summary>Practica 8 - Desplazamiento a la derecha</summary>
+
+## Resumen
+---
+Se estudio el tema desplazamiento de  bits en lenguaje ensamblador
+
+## Objectivo
+---
+El objetivo de este programa es demostrar el uso de registros, desplazamientos y operaciones aritméticas en lenguaje ensamblador para realizar operaciones simples y mostrar el resultado en la salida estándar.
+ 
+## Introducción
+---
+El programa realiza la operación básica de dividir un número por 2 utilizando una instrucción de desplazamiento hacia la derecha y convierte el resultado en su representación ASCII para imprimirlo en la pantalla
+ 
+## Metodología
+---
+Descripción paso a paso del desarrollo de la práctica de el siguiente código:
+
+```python
+section .text
+    global _start
+
+_start:
+
+
+mov ebx, 2
+shr ebx, 1  ; desplazamiento a la derecha de un bit
+
+add ebx, 48
+mov [resultado], abx
+
+mov eax, 4
+mov ebx, 1
+mov ecx, resultados
+mov edx, 1
+int 0x80
+
+mov eax, 1
+mov ebx, 0
+int 0x80
+```
+El código en cuestión es un programa en ensamblador que utiliza las interrupciones del sistema de Linux para imprimir el número 1 en la pantalla. El programa comienza por definir una variable "resultado" en la sección .bss, luego usa la instrucción shr para dividir el valor de 2 en ebx por 2, lo que resulta en el valor 1. Luego, se suma 48 a ebx para convertir el valor en el código ASCII del carácter '1'. Finalmente, se utiliza la interrupción del sistema de Linux 0x80 para imprimir el valor almacenado en la variable "resultado" en la pantalla y salir del programa. Este programa es un ejemplo simple de cómo utilizar interrupciones del sistema en ensamblador para interactuar con el sistema operativo subyacente.
+ 
+## Resultados
+---
+se define una variable "resultado" de un byte en la sección .bss. Luego, en la sección .text, el registro ebx se establece en 2 y se desplaza a la derecha en un bit para obtener el valor 1. Luego, se suma 48 para convertir el valor en el código ASCII del carácter '1' y se almacena en la variable "resultado".
+
+En el código en cuestión, la instrucción shr ebx, 1 se utiliza para dividir el valor de 2 en ebx por 2, lo que resulta en el valor 1. Esto se debe a que la división por 2 se puede realizar mediante un desplazamiento hacia la derecha de un bit, lo que es más rápido que la división por medio de una operación de división aritmética. Luego, se suma 48 a ebx para convertir el valor en el código ASCII del carácter '1'.
+
+## Analisis
+---
+##### **Parte a resaltar**
+La instrucción shr en ensamblador (abreviatura de "shift right") desplaza los bits de un registro hacia la derecha y coloca un 0 en el bit más significativo. La cantidad de bits que se desplazan se especifica mediante un operando inmediato o un registro. En este caso, la instrucción shr ebx, 1 desplaza los bits del registro ebx hacia la derecha en una posición, lo que es equivalente a dividir el valor de ebx por 2.
+
+ 
+## Concluciones
+---
+En conclusión, el desplazamiento en lenguaje ensamblador es una operación fundamental que permite mover bits en un registro o memoria en una o varias posiciones hacia la izquierda o derecha.
+
+Esta operación es útil para realizar multiplicaciones o divisiones rápidas por potencias de dos, así como para acceder a secciones específicas de registros o memoria.
+
+Sin embargo, es importante tener en cuenta que el desplazamiento también puede causar la pérdida de bits, por lo que es necesario considerar el tamaño y la precisión de los datos. Además, el uso excesivo de desplazamientos puede dificultar la legibilidad del código, por lo que se recomienda utilizarlos con moderación y en situaciones apropiadas.
+
+ 
+## Referencias
+---
+*Assembly Programming Tutorial. (s. f.). https://www.tutorialspoint.com/assembly_programming/index.htm*
+
+</details>
