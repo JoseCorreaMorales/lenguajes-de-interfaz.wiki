@@ -932,3 +932,129 @@ El código en cuestión es un programa simple en lenguaje ensamblador que realiz
 *Assembly Programming Tutorial. (s. f.). https://www.tutorialspoint.com/assembly_programming/index.htm*
 
 </details>
+
+<details>
+    <summary>Practica 10 - Rotación a la derecha</summary>
+
+## Resumen
+---
+El siguiente código es un programa escrito en lenguaje ensamblador que imprime en la salida estándar (stdout) el resultado de rotar un bit en un byte y agrega un salto de línea al final.
+
+## Objetivo
+---
+El objetivo principal del programa es demostrar cómo usar las instrucciones de rotación de bits y las funciones de interrupción en lenguaje ensamblador.
+
+## Introducción
+---
+El código en cuestión es un programa escrito en lenguaje ensamblador que muestra cómo rotar un bit en un byte y cómo imprimir el resultado en la salida estándar. El programa utiliza instrucciones de rotación de bits y funciones de interrupción para realizar estas operaciones.
+
+## Metodología
+---
+Descripción del comportamiento de los registros correspondientes sobre el siguiente código:
+
+```python
+; salto de linea
+section .data
+    msg db 'El resultado es: '
+    ln db 10, 13
+    lonln equ 2
+
+section .bss
+    resultado resb 1
+
+section .text
+    global _start
+
+_start:
+            ; 128    64     32    16    8     4      2        1
+            ;| 1   |  0 |  0   |  0 |   0   | 0    |  0   |   0   |
+             ;| 0  |  0 |  0   |  0 |   0   | 0    |  0   |   1   |
+mov bl, 128
+ror bl, 1   ; rotación  a la der
+
+mov eax, 4
+mov ebx, 1
+mov ecx, msg
+mov edx, 13
+int 0x80
+
+add bl, 48
+mov [resultado], bl
+
+mov eax, 4
+mov ebx, 1
+mov ecx, resultado
+mov edx, 1
+int 0x80
+
+
+; salto de linea
+mov eax, 4
+mov ebx, 1
+mov ecx, ln
+mov edx, lonln
+int 0x80
+
+
+mov eax, 1
+mov ebx, 0
+int 0x80
+```
+La sección .data contiene dos variables: msg y ln. msg es una cadena de texto que contiene el mensaje "El resultado es: ", y ln es una secuencia de bytes que representan un salto de línea. lonln es una constante que define la longitud de ln.
+
+La sección .bss declara una variable llamada resultado como un byte reservado.
+
+La sección .text es donde se encuentra el código del programa en sí. global _start indica que el punto de entrada del programa es la etiqueta _start.
+
+La primera instrucción del programa es una tabla de bits que representa el número binario 10000000. Luego, el registro bl se mueve a la derecha una posición usando la instrucción ror bl, 1. Como resultado, bl contiene ahora el valor binario 01000000, que es el número 64 en decimal.
+
+La siguiente sección del programa utiliza la llamada al sistema int 0x80 para mostrar el mensaje de texto almacenado en msg en la consola. Se cargan los valores apropiados en los registros eax, ebx, ecx y edx antes de la llamada al sistema.
+
+A continuación, se agrega el valor decimal 48 al registro bl, que contiene el valor 64. Este número ahora se convierte en el valor decimal 112, que es el carácter ASCII correspondiente al número 0.
+
+El valor actual de bl se almacena en la variable resultado, que es un byte reservado. Se utiliza nuevamente la llamada al sistema int 0x80 para mostrar este valor en la consola.
+ 
+El programa continúa con una llamada al sistema para imprimir un salto de línea en la consola.
+
+Por último, se utiliza otra llamada al sistema para salir del programa. Se cargan los valores apropiados en los registros eax y ebx antes de la llamada al sistema.
+
+
+## Resultados
+---
+Corresponde a los datos obtenidos experimentalmente y tratados estadísticamente. Lo ideal es que utilices tablas para organizar y resumir.
+
+
+## Análisis
+---
+#### **Parte a resaltar**
+
+
+##### ror
+La línea ror bl, 1 realiza una rotación hacia la derecha de un bit en el registro bl. La instrucción ror (Rotate Right) desplaza los bits de un operando hacia la derecha, desplazando el bit más a la derecha a la posición más a la izquierda, mientras que el bit más a la izquierda se desplaza a la posición más a la derecha. El bit que se desplaza fuera del registro se coloca en la posición más a la derecha del registro.
+
+En este caso, la instrucción ror bl, 1 rota el bit más a la derecha del registro bl a la posición más a la izquierda, y el bit más a la izquierda se coloca en la posición más a la derecha del registro. Como resultado, el valor binario de bl cambia de 10000000 a 01000000, lo que equivale al número decimal 64.
+
+##### ln
+La línea ln db 10, 13 define una variable llamada ln en la sección .data. La variable ln es una secuencia de dos bytes que representan un salto de línea en la consola. El valor decimal 10 corresponde al carácter de avance de línea (line feed) y el valor decimal 13 corresponde al carácter de retorno de carro (carriage return). Juntos, estos caracteres indican a la consola que se debe avanzar una línea y volver al principio de la línea.
+
+##### lonln
+
+La línea lonln equ 2 define una constante llamada lonln en la sección .data. La constante lonln se define utilizando la directiva equ (equivalencia) y se establece en el valor 2. La constante lonln se utiliza para indicar la longitud de la secuencia de bytes ln. Como ln consta de dos bytes, lonln se establece en 2. Esto permite que el programa sepa cuántos bytes deben ser impresos en la consola cuando se llama a la función de impresión de ln.
+
+ 
+## Concluciones
+---
+El resultado de la ejecución del programa dependerá de si se usa la instrucción rol o ror para rotar el bit en el byte.
+
+Si se usa la instrucción ror, que rota los bits hacia la derecha, el resultado será 64, ya que el bit menos significativo se moverá al bit más significativo y se establecerá en 1.
+
+En cualquier caso, el resultado se imprimirá en la salida estándar como "El resultado es: X", donde X es el valor resultante de la rotación de bits. Luego se agregará un salto de línea al final.
+
+ 
+## Referencias
+---
+*Assembly Programming Tutorial. (s. f.). https://www.tutorialspoint.com/assembly_programming/index.htm*
+
+
+</details>
+
