@@ -68,7 +68,7 @@ En ensamblador, la captura de cadenas se puede realizar utilizando las llamadas 
 La captura de cadenas se realiza en dos pasos: primero se reserva espacio de memoria para almacenar la cadena capturada y luego se utiliza una llamada al sistema para leer la entrada del usuario y almacenarla en la memoria reservada.
 
 ##### ```a continuación las partes esenciales (no todo el programa completo), para el proceso de captura de cadenas)```
-```
+```python
 section .data
     mensaje db 'Ingrese una cadena: '
     cadena db 100, 0
@@ -105,7 +105,7 @@ Las instrucciones más comunes utilizadas para la comprobación y prueba son las
 
 ##### ``` Ejemplo```
 
-```
+```python
 section .data
     valor db 5
 
@@ -165,3 +165,31 @@ Existen varios tipos de saltos en ensamblador, entre ellos están:
 **JA, JAE, JB, JBE**: saltos si por encima, por encima o igual, por debajo, por debajo o igual. Estos saltos se utilizan para comparar valores numéricos en registros y saltar a una dirección de memoria específica según el resultado de la comparación.
 
 **LOOP**: salto utilizado para realizar una iteración en un ciclo. Este salto decrementa el valor de un registro contador y salta a una dirección de memoria específica hasta que el valor del contador sea cero.
+
+section .data
+    valor1 dd 10
+    valor2 dd 20
+
+section .bss
+    resultado resd 1
+
+section .text
+    global _start
+
+_start:
+    ; Almacenar los valores en la pila
+    PUSH DWORD [valor1]
+    PUSH DWORD [valor2]
+
+    ; Sumar los dos valores
+    POP EBX
+    POP EAX
+    ADD EAX, EBX
+
+    ; Almacenar el resultado en la variable "resultado"
+    MOV DWORD [resultado], EAX
+
+    ; Salir del programa
+    MOV EAX, 1
+    XOR EBX, EBX
+    INT 0x80
