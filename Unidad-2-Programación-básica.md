@@ -165,7 +165,7 @@ Existen varios tipos de saltos en ensamblador, entre ellos están:
 **JA, JAE, JB, JBE**: saltos si por encima, por encima o igual, por debajo, por debajo o igual. Estos saltos se utilizan para comparar valores numéricos en registros y saltar a una dirección de memoria específica según el resultado de la comparación.
 
 **LOOP**: salto utilizado para realizar una iteración en un ciclo. Este salto decrementa el valor de un registro contador y salta a una dirección de memoria específica hasta que el valor del contador sea cero.
-
+```
 section .data
     valor1 dd 10
     valor2 dd 20
@@ -193,3 +193,4 @@ _start:
     MOV EAX, 1
     XOR EBX, EBX
     INT 0x80
+```
