@@ -829,3 +829,106 @@ Sin embargo, es importante tener en cuenta que el desplazamiento también puede 
 *Assembly Programming Tutorial. (s. f.). https://www.tutorialspoint.com/assembly_programming/index.htm*
 
 </details>
+
+<details>
+    <summary>Practica 9 - Rotación a la izquierda</summary>
+ 
+## Resumen
+---
+El siguiente código es un programa escrito en lenguaje ensamblador que imprime en la salida estándar (stdout) el resultado de rotar un bit en un byte y agrega un salto de línea al final.
+
+## Objectivo
+---
+El objetivo principal del programa es demostrar cómo usar las instrucciones de rotación de bits y las funciones de interrupción en lenguaje ensamblador.
+ 
+## Introducción
+---
+El código en cuestión es un programa escrito en lenguaje ensamblador que muestra cómo rotar un bit en un byte y cómo imprimir el resultado en la salida estándar. El programa utiliza instrucciones de rotación de bits y funciones de interrupción para realizar estas operaciones.
+ 
+## Metodología
+---
+Descripción del comportamiento de los registros correspondientes sobre el siguiente código:
+
+```python
+; salto de linea
+section .data
+    msg db 'El resultado es: '
+    ln db 10, 13
+    lonln equ 2
+
+section .bss
+    resultado resb 1
+
+section .text
+    global _start
+
+_start:
+            ; 128    64     32    16    8     4      2        1
+            ;| 1   |  0 |  0   |  0 |   0   | 0    |  0   |   0   |
+             ;| 0  |  0 |  0   |  0 |   0   | 0    |  0   |   1   |
+mov bl, 128
+rol bl, 1   ; rotacion  a la izq
+
+mov eax, 4
+mov ebx, 1
+mov ecx, msg
+mov edx, 13
+int 0x80
+
+add bl, 48
+mov [resultado], bl
+
+mov eax, 4
+mov ebx, 1
+mov ecx, resultado
+mov edx, 1
+int 0x80
+
+
+; salto de linea
+mov eax, 4
+mov ebx, 1
+mov ecx, ln
+mov edx, lonln
+int 0x80
+ 
+
+mov eax, 1
+mov ebx, 0
+int 0x80
+```
+La sección .data define dos variables, msg y ln. Msg es una cadena de caracteres que contiene "El resultado es: " y ln es una cadena de dos caracteres que representa un salto de línea en ASCII.
+
+La sección .bss define la variable resultado, que es un byte reservado en memoria para almacenar el resultado de la rotación de bits.
+
+La sección .text es donde se define la función principal _start. Dentro de esta función, se realiza una rotación de bits en un byte utilizando la instrucción rol. El byte se inicializa con el valor 128, que es 10000000 en binario. La rotación mueve los bits a la izquierda, lo que produce el resultado 00000001, que es 1 en decimal.
+
+Después de la rotación, el programa utiliza la función de interrupción 0x80 para imprimir el mensaje "El resultado es: " en la salida estándar. Luego se agrega el valor del byte resultante de la rotación (1) a la cadena de caracteres resultado y se imprime en la salida estándar utilizando otra llamada a la función de interrupción 0x80.
+
+Finalmente, se agrega un salto de línea a la salida estándar utilizando una tercera llamada a la función de interrupción 0x80 y el programa termina con otra llamada a la función de interrupción 0x80 para salir.
+ 
+
+## Resultados
+---
+El resultado de la ejecución del programa dependerá de si se usa la instrucción rol o ror para rotar el bit en el byte.
+
+Si se usa la instrucción rol, que rota los bits hacia la izquierda, el resultado será 1, ya que el bit más significativo se moverá al bit menos significativo y se establecerá en 1.
+
+En cualquier caso, el resultado se imprimirá en la salida estándar como "El resultado es: X", donde X es el valor resultante de la rotación de bits. Luego se agregará un salto de línea al final.
+ 
+
+## Analisis
+---
+##### **Parte a resaltar**
+La línea "rol bl, 1" es una instrucción de rotación de bits que se utiliza para rotar los bits de un byte hacia la izquierda (o hacia la derecha, según la instrucción ror) en lenguaje ensamblador. La instrucción "rol" es un mnemónico que representa "rotate left", que en español se traduce como "rotar hacia la izquierda".
+
+
+## Concluciones
+---
+El código en cuestión es un programa simple en lenguaje ensamblador que realiza una rotación de bits en un byte y muestra el resultado en la salida estándar mediante una llamada a la función de interrupción 0x80. El objetivo del programa es demostrar cómo usar las instrucciones de rotación de bits y las funciones de interrupción en lenguaje ensamblador.
+  
+## Referencias
+---
+*Assembly Programming Tutorial. (s. f.). https://www.tutorialspoint.com/assembly_programming/index.htm*
+
+</details>
