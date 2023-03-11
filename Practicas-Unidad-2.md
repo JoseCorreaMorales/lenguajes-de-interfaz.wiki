@@ -1208,7 +1208,7 @@ Se realiza un salto de línea ya que Msg contiene que valor de 10
 
 ## Resultados
 ---
-Corresponde a los datos obtenidos experimentalmente y tratados estadísticamente. Lo ideal es que utilices tablas para organizar y resumir.
+Este programa muestra un mensaje pidiendo al usuario que ingrese un número y luego muestra el número ingresado. La salida del programa dependerá del número que el usuario ingrese.
 
 
 ## Análisis
