@@ -1058,3 +1058,173 @@ En cualquier caso, el resultado se imprimirá en la salida estándar como "El re
 
 </details>
 
+<details>
+    <summary>Practica 11 - Input</summary>
+
+## Resumen
+---
+Se estudia el tema del manejo de input por medio de la llama al sistema Read()
+
+
+## Objetivo
+---
+El objetivo de este programa es demostrar el uso de la entrada (input), por medio de la terminal combinando esto con temas como el salto de línea y demás
+
+
+## Introducción
+---
+El fin de esta practica consiste en estudiar la entrada y salida de datos en lenguaje ensamblador
+
+
+## Metodología
+---
+A continuación la descripción del comportamiento de los registros correspondientes del siguiente código
+
+```js
+section .data
+
+Msg1 db "Introduce un numero ", 10
+Msg1Len equ $-Msg1 
+Msg2 db "El numero que ingresaste es: "
+
+Msg3 db 10 
+
+Numero db " "
+
+section .bss
+
+section .text
+
+global _start
+
+_start:
+
+mov eax, 4
+mov ebx, 1
+mov ecx, Msg1
+mov edx, Msg1Len
+int 0x80
+
+mov eax, 3
+mov ebx, 1
+mov ecx, Numero
+mov edx, 2
+int 0x80
+
+mov eax, 4
+mov ebx, 1
+mov ecx, Msg2
+mov edx, Msg2Len
+int 0x80
+
+mov eax, 4
+mov ebx, 1
+mov ecx, numero
+mov edx, 2 
+int 0x80
+
+mov eax, 4
+mov ebx, 1
+mov ecx, Msg3
+mov ecx, edx, 1
+int 0x80
+
+mov eax, 1
+mov ebx, 0
+int 0x80
+```
+
+### Las sección data
+
+```python
+section .data
+
+Msg1 db "Introduce un numero ", 10
+Msg1Len equ $-Msg1 
+Msg2 db "El numero que ingresaste es: "
+
+Msg3 db 10 
+
+Numero db " "
+
+```
+
+En el bloque de código anterior de define la `*variable*` Msg1 con el mensaje para indicar que se introduzca un numero seguido de un 10 que indica un salto de línea, después se define Msg1Len y haciendo uso de `*equ $Msg1*` se define la longitud del mensaje para no tener que contar los caracteres del mensaje anterior, a continuación Msg2 que funciona de la misma manera que Msg1, Msg3 funciona como un salto de línea al asignarle el valor de 10 y por ultimo se define *`Numero`* que servirá para almacenar la entrada desde la terminal
+
+
+### Mensaje 1
+```javascript
+mov eax, 4
+mov ebx, 1
+mov ecx, Msg1
+mov edx, Msg1Len
+int 0x80
+```
+Simplemente se muestra la cadena que contiene Msg1 
+
+ 
+### Recibir datos de la consola
+
+para esperar a recibir datos es el 3, y el 1 para recibir de la terminal y lo vamos a guardar en la variable numero
+
+```javascript
+mov eax, 3
+mov ebx, 1
+mov ecx, Numero
+mov edx, 2 
+int 0x80
+```
+En este caso *mov eax, 3* funciona de manera similar a *mov eax, 4* ya que con este ultimo se establece que se mostrara un mensaje, mientras que en el caso de *mov eax, 3* se establece que **se van a recibir datos (input)** y con el *mov ebx, 1* que estos datos se recibirán por medio de la consola además que los datos que se recibieron se almacenaran en *Numero* y finalmente que con *mov edx, 2* que podemos recibir números de hasta dos dígitos
+
+
+### Se imprime el mensaje 2
+```js
+mov eax, 4
+mov ebx, 1
+mov ecx, Msg2
+mov edx, Msg2Len
+int 0x80
+```
+
+### Se imprime el valor de la `variable` numero
+
+```js
+mov eax, 4
+mov ebx, 1
+mov ecx, numero
+mov edx, 2 
+int 0x80
+```
+
+#### Salto de línea
+```js
+mov eax, 4
+mov ebx, 1
+mov ecx, Msg3
+mov ecx, edx, 1
+int 0x80
+```
+Se realiza un salto de línea ya que Msg contiene que valor de 10
+
+## Resultados
+---
+Corresponde a los datos obtenidos experimentalmente y tratados estadísticamente. Lo ideal es que utilices tablas para organizar y resumir.
+
+
+## Análisis
+---
+Algo a resaltar es que en esta ocasión se hizo uso no solo de la **llamada al sistema** Write() sino también la llamada al sistema Read() para leer un numero del usuario con una entrada estándar (terminal)
+
+
+## Conclusiones
+---
+En términos generales, este ejemplo muestra cómo se pueden utilizar diferentes llamadas al sistema para realizar tareas de **entrada y salida** de datos en lenguaje ensamblador 
+
+
+ 
+## Referencias
+---
+*Assembly Programming Tutorial. (s. f.). https://www.tutorialspoint.com/assembly_programming/index.htm*
+
+
+</details>
