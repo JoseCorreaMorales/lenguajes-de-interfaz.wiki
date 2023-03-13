@@ -379,3 +379,60 @@ _start:
     XOR EBX, EBX
     INT 0x80
     ```
+ 
+## 2.11 Obtención de cadena con representación decimal
+
+El tema de Obtención de cadena con representación decimal en lenguaje ensamblador se refiere a la técnica para convertir un número entero en una cadena de caracteres que representan su valor en formato decimal. Esta técnica es muy común en la programación de bajo nivel, y es necesaria para mostrar valores numéricos en formato legible para el usuario en interfaces de usuario y en registros de archivo de registro.
+
+En lenguaje ensamblador, la obtención de cadena con representación decimal se logra a través de una serie de operaciones aritméticas y de conversión de datos. El algoritmo típico consiste en dividir el número por 10 repetidamente y almacenar el resto de cada división en una variable de caracteres. Luego, los caracteres se invierten y se convierten en una cadena que representa el número en formato decimal.
+
+El proceso comienza dividiendo el número original por 10 para obtener el primer dígito del número. Luego, el resto de la división se almacena en una variable de caracteres. El proceso se repite para obtener los dígitos restantes del número, cada vez dividiendo el resultado anterior por 10 y almacenando el resto. Una vez que se han obtenido todos los dígitos, se invierte el orden de los caracteres para que la cadena represente correctamente el número en formato decimal.
+
+## 2.12 Instrucciones lógicas
+
+El tema de las instrucciones lógicas en lenguaje ensamblador se refiere a un conjunto de instrucciones que realizan operaciones lógicas sobre bits o bytes de datos en una CPU. Estas operaciones incluyen operaciones lógicas AND, OR, XOR y NOT.
+
+Las instrucciones lógicas son utilizadas comúnmente en aplicaciones de programación de bajo nivel para la manipulación de bits, máscaras y banderas de control. También se utilizan en la creación de algoritmos de codificación y decodificación de datos, así como en la manipulación de datos en formato binario.
+
+La instrucción lógica AND se utiliza para comparar dos valores binarios, y devuelve un valor binario que tiene un 1 en todas las posiciones en las que ambos valores tienen un 1, y un 0 en todas las demás posiciones. La instrucción lógica OR devuelve un valor binario que tiene un 1 en todas las posiciones en las que al menos uno de los dos valores tiene un 1, y un 0 en todas las demás posiciones. La instrucción lógica XOR devuelve un valor binario que tiene un 1 en todas las posiciones en las que sólo uno de los dos valores tiene un 1, y un 0 en todas las demás posiciones. La instrucción lógica NOT se utiliza para invertir el valor de los bits de un registro o memoria, convirtiendo todos los 0s en 1s y todos los 1s en 0s.
+ 
+## 2.13 Desplazamiento y rotación
+
+Las instrucciones de desplazamiento y rotación son utilizadas comúnmente en aplicaciones de programación de bajo nivel para la manipulación de bits, máscaras y banderas de control. También se utilizan en la creación de algoritmos de codificación y decodificación de datos, así como en la manipulación de datos en formato binario.
+
+### Desplazamiento
+El desplazamiento es una operación en la que se mueven los bits de un valor hacia la izquierda o hacia la derecha. En el desplazamiento hacia la izquierda, los bits se mueven hacia la izquierda y se rellena el espacio vacío con ceros. En el desplazamiento hacia la derecha, los bits se mueven hacia la derecha y se rellena el espacio vacío con ceros o con el bit más significativo (en el caso de un desplazamiento aritmético). El desplazamiento se realiza mediante las instrucciones SHL (shift left) y SHR (shift right).
+
+### Rotacion 
+La rotación es una operación similar al desplazamiento, pero en la que los bits que se desplazan se "rota" de modo que el bit más significativo se desplaza hacia el lugar vacío en el lado opuesto del registro. En la rotación hacia la izquierda, los bits se mueven hacia la izquierda y el bit más significativo se coloca en el lugar vacío en el lado derecho del registro. En la rotación hacia la derecha, los bits se mueven hacia la derecha y el bit más significativo se coloca en el lugar vacío en el lado izquierdo del registro. Las instrucciones utilizadas para la rotación son ROL (rotate left) y ROR (rotate right).
+
+## 2.14 Obtención de una cadena con la representación hexadecimal
+  
+
+###### ```se refiere a la forma en que se pueden representar datos binarios en formato hexadecimal en un programa de lenguaje ensamblador.```
+
+La representación hexadecimal utiliza una base de 16 en lugar de una base de 2 como en la representación binaria. En la representación hexadecimal, cada dígito puede tomar uno de los 16 valores posibles, que van desde 0 a 9 y de A a F. Cada grupo de cuatro bits de un valor binario se representa con un solo dígito hexadecimal. Por ejemplo, el número binario 10101101 se puede representar como AD en formato hexadecimal.
+
+Para obtener una cadena con la representación hexadecimal de un valor en un programa de lenguaje ensamblador, se pueden utilizar las instrucciones de desplazamiento y máscaras de bits para separar cada grupo de cuatro bits en el valor y luego convertirlo en su equivalente hexadecimal
+
+## 2.15 Captura y almacenamiento de datos numéricos
+
+###### ```se refiere al proceso de entrada de datos numéricos en un programa de lenguaje ensamblador y su almacenamiento en memoria o en registros```
+
+La Obtención de Captura y almacenamiento de datos numéricos en lenguaje ensamblador es un proceso que implica la captura de datos numéricos a través de instrucciones de entrada/salida, su almacenamiento en registros de propósito general o en memoria, y en algunos casos, la conversión de su representación en una base numérica diferente
+
+En lenguaje ensamblador, la entrada de datos se realiza a través de las instrucciones de entrada/salida (I/O), que permiten la transferencia de datos entre el programa y dispositivos de entrada/salida, como teclados, pantallas y dispositivos de almacenamiento externo. Para capturar datos numéricos, se utilizan instrucciones de entrada/salida específicas, como INT 21h para la captura de entrada desde el teclado.
+
+Una vez que se ha capturado el dato numérico, se almacena en un registro de propósito general o en una ubicación de memoria específica. El registro de propósito general más utilizado para el almacenamiento de datos numéricos es el registro AX (para valores de 16 bits) o el registro EAX (para valores de 32 bits).
+
+## 2.16 Operaciones básicas sobre archivos de disco
+ 
+Las operaciones básicas sobre archivos de disco en lenguaje ensamblador implican el uso de un conjunto de instrucciones específicas para acceder, leer y escribir datos en archivos de disco en sistemas operativos que utilizan el sistema de archivos FAT o NTFS
+
+Alguna operaciones basicas son: 
+1. Acceso a un archivo
+2. Lectura de datos de un archivo
+3. Escritura de datos en un archivo
+  
+En resumen, las operaciones básicas sobre archivos de disco en lenguaje ensamblador implican el uso de instrucciones específicas para acceder, leer y escribir datos en archivos de disco en sistemas operativos que utilizan el sistema de archivos FAT o NTFS. Se utilizan instrucciones como MOV, LEA y INT para mover
+
