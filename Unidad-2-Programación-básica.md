@@ -378,7 +378,7 @@ _start:
     MOV EAX, 1
     XOR EBX, EBX
     INT 0x80
-    ```
+```
  
 ## 2.11 Obtención de cadena con representación decimal
 
