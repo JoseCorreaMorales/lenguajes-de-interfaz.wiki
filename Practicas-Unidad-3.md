@@ -403,11 +403,11 @@ En este código se utiliza una estructura de control if/else para determinar qu�
     cmp   registro1, registro2    -- compara el contenido de registro1 y registro2
     -- salto condicional
     je    etiqueta_if             --salta a etiqueta_if si los registros son iguales
-    //código en caso de que no se cumpla la condición
+    --código en caso de que no se cumpla la condición
     ...
     jmp   etiqueta_else           -- salta a etiqueta_else si no se cumple la condición
 etiqueta_if:
-    ; código en caso de que se cumpla la condición
+    -- código en caso de que se cumpla la condición
     ...
     jmp   etiqueta_fin            -- salta a etiqueta_fin para evitar ejecutar código de else
 etiqueta_else:
