@@ -205,3 +205,95 @@ La operación lógica OR en ensamblador es una herramienta importante para manip
 
 
 </details>
+
+
+
+
+<details>
+    <summary>Practica 3, Funciones booleanas - Es par</summary>
+
+## Resumen
+---
+En esta práctica se lleva a cabo un programa básico para determinar si un número es par o impar .
+
+## Objetivo
+---
+Usar los conocimientos de funciones booleanas y saltos para realizar un algoritmo y determinar si no numero es par
+
+## Introducción 
+---
+Nos apoyaremos de las operaciones lógicas en ensamblador 0 y 1. En esta ocasión, vamos a determinar  si un número es par o impar. Esto imprimirá una cadena que define el resultado
+
+## Metodología
+---
+```python
+section .data
+    msg2 db "Es par", 10, 13
+    lonmsg2 equ $-msg2
+    msg3 db "Es impar", 10, 13
+    lonmsg3 equ $-msg3
+
+ section .text
+    global _start
+
+ _start:
+  mov al, 7
+  mov bl, 1
+
+  and al, bl
+
+  jz espar
+
+    mov eax, 4
+    mov ebx, 1
+    mov ecx, msg3
+    mov edx, lonmsg3
+    int 0x80
+
+    jmp salir
+
+  espar:
+    mov eax, 4
+    mov ebx, 1
+    mov ecx, msg2
+    mov edx, lonmsg2
+    int 0x80
+
+  salir:
+    mov eax, 1
+    mov ebx, 0
+    int 0x80
+```
+ 
+ #### En esta practica el punto a detallar será *```el uso de and para determinar si es par y el sato a la etiqueta ```* así que solo se dará un enfoque detallado a esta parte 
+
+Primero, los valores de los registros "al" y "bl" se establecen en 7 y 1, respectivamente, utilizando las instrucciones "mov".
+
+A continuación, el operador "and" se utiliza para realizar una operación lógica "and" entre "al" y "bl". El resultado se almacena en "al". Como 7 en binario es "111", y 1 en binario es "001", el resultado de la operación "and" es "001", que es 1 en decimal.
+
+Después de la operación "and", el programa usa la instrucción "jz" para saltar a la etiqueta "espar" si la bandera de cero está establecida en el registro de banderas. Como el resultado de la operación "and" es 1, la bandera de cero no está establecida, por lo que el programa continúa ejecutando las instrucciones que siguen la etiqueta "jz".
+
+
+
+## Resultados
+---
+El programa imprime el mensaje "Es impar" utilizando la llamada al sistema "write". Luego salta a la etiqueta "salir".
+
+Si la bandera de cero se establece después de la operación "and", el programa salta a la etiqueta "espar". En este caso, el programa imprime el mensaje "Es par" y luego salta a la etiqueta "salir".
+
+
+## Análisis
+---
+El código es bastante sencillo y utiliza pocas instrucciones. El uso de la operación "and" para verificar si un número es par o impar es una técnica común en programación de bajo nivel
+
+
+## Conclusiones
+---
+El programa utiliza operaciones lógicas a nivel de bits para determinar si un número es par o impar. Esto demuestra cómo los programas en lenguaje ensamblador pueden ser altamente eficientes y controlar el hardware a un nivel muy detallado
+
+## Referencias
+---
+*Assembly Programming Tutorial. (s. f.). https://www.tutorialspoint.com/assembly_programming/index.htm*
+
+
+</details>
