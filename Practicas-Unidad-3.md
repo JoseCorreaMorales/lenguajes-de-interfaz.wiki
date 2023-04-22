@@ -297,3 +297,136 @@ El programa utiliza operaciones lógicas a nivel de bits para determinar si un n
 
 
 </details>
+
+
+
+
+
+<details>
+    <summary>Practica 5, Estructuras de control - If/else</summary>
+
+## Resumen
+---
+En esta práctica se lleva a cabo un programa que hace una comparación entre dos números e imprime un resultado en la consola del sistema tratando de emular las estructura de control convencionales de lenguajes de alto nivel 
+
+## Objetivo
+---
+Aprender y hacer uso de la estructura de control if/else por medio de un ejemplo practico 
+
+## Introducción
+---
+En este código, se ha utilizado la estructura de control if/else para tomar decisiones en función de una comparación entre el valor de un registro y una constante. Si el valor del registro eax es igual a 5, se ejecuta una serie de instrucciones que almacenan el valor 1 en la variable resultado. De lo contrario, se ejecutan otras instrucciones que almacenan el valor 0 en resultado.
+
+
+## Metodología
+---
+Descripción paso a paso del desarrollo de la siguiente práctica:
+```js
+section .data
+
+section .bss
+resultado resb 1
+
+section .text
+
+global _start
+
+start:
+
+
+mov eax, 5
+mov ebx, 9
+
+cmp eax, 5
+jz funcionif
+jmp else
+
+funcionif:
+    mov ebx, 1
+    jmp salir
+
+funcionelse:
+    mov ebx, 0
+
+
+salir:
+    add ebx, 48
+    mov [resultado], ebx
+
+
+    mov eax, 4
+    mov ebx, 1
+    mov ecx, resultado
+    mov edx, 1
+    int 0x80
+
+mov eax, 1
+mov ebx, 0
+int 0x80
+```
+#### El principal objetivo de esta practica será crear un equivalente a la siguiente estructura en lenguaje de alto nivel:
+
+<details>
+    <summary>If/else</summary>
+
+```js
+if (eax == 5) {
+    ebx = 1
+}else {
+    ebx = 0
+}
+```
+</details>
+
+En este código se implementa una estructura de control if/else utilizando las instrucciones cmp, jz y jmp.
+
+Primero, se compara el contenido del registro eax con el valor 5 utilizando la instrucción cmp. Si son iguales, se ejecuta la etiqueta funcionif utilizando la instrucción jz. La instrucción jz salta a la etiqueta funcionif si la comparación anterior dio como resultado que los valores eran iguales.
+
+Si la comparación en cmp no dio como resultado que los valores eran iguales, se salta a la etiqueta else utilizando la instrucción jmp. La instrucción jmp salta a la etiqueta else sin realizar ninguna comprobación adicional.
+
+En la etiqueta funcionif, se carga el valor 1 en el registro ebx. Esto se ejecuta si la comparación en cmp dio como resultado que los valores eran iguales.
+
+En la etiqueta funcionelse, se carga el valor 0 en el registro ebx. Esto se ejecuta si la comparación en cmp no dio como resultado que los valores eran iguales.
+
+
+
+
+## Resultados
+---
+En este código se utiliza una estructura de control if/else para determinar qué valor se debe almacenar en la variable resultado según si el contenido del registro eax es igual o no a 5.
+
+## Análisis
+---
+#### Nuestra estructura **if/else** se puede generalizar de la siguiente manera:
+```haskell
+-- comparación
+    cmp   registro1, registro2    -- compara el contenido de registro1 y registro2
+    -- salto condicional
+    je    etiqueta_if             --salta a etiqueta_if si los registros son iguales
+    //código en caso de que no se cumpla la condición
+    ...
+    jmp   etiqueta_else           -- salta a etiqueta_else si no se cumple la condición
+etiqueta_if:
+    ; código en caso de que se cumpla la condición
+    ...
+    jmp   etiqueta_fin            -- salta a etiqueta_fin para evitar ejecutar código de else
+etiqueta_else:
+    -- código en caso de que no se cumpla la condición
+    ...
+etiqueta_fin:
+    -- código después de if/else
+```
+
+## Conclusiones
+---
+La estructura if/else es una herramienta muy útil en programación, ya que permite tomar decisiones en función de ciertas condiciones o situaciones. En este caso, se ha utilizado para determinar si se debe almacenar el valor 1 o 0 en la variable resultado.
+
+Es importante mencionar que el uso de la estructura if/else puede volverse más complejo en programas más grandes y con más variables y condiciones, por lo que es importante tener cuidado al diseñar la lógica de un programa utilizando esta estructura.
+## Referencias
+---
+*Assembly Programming Tutorial. (s. f.). https://www.tutorialspoint.com/assembly_programming/index.htm*
+
+
+</details>
+
+
