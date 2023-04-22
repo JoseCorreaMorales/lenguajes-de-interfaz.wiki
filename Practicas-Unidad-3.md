@@ -104,3 +104,104 @@ En lenguaje ensamblador sintaxis Intel, la función "AND" es una operación lóg
 
 
 </details>
+
+<details>
+    <summary>Practica 2, Funciones booleanas - Or</summary>
+
+## Resumen
+---
+En lenguaje ensamblador con sintaxis Intel, la función OR se utiliza para realizar una operación lógica OR (O inclusivo) entre dos operandos y establecer el resultado en un registro o una ubicación de memoria especificada.
+
+## Objetivo
+---
+El objetivo de este programa es demostrar el uso de la función OR, en lenguaje ensamblador para realizar operaciones lógicas simples y mostrar el resultado en la salida estándar.
+
+## Introducción
+---
+La función OR en lenguaje ensamblador con sintaxis Intel es una operación lógica que se utiliza para realizar la operación OR (O inclusivo) entre dos operandos y establecer el resultado en un registro o una ubicación de memoria especificada.
+
+## Metodología
+---
+```python
+section .data
+
+msg1 db 'El resultado es ' 0x0A, 0x0D   
+
+msg1Len equ $-msg1
+
+
+section .bss
+resultado resb 1 
+resultadoLen equ $-resultado
+
+
+section .text
+
+global _start
+
+_start:
+
+mov al, 2
+mov bl, 1
+
+or al, bl
+
+and al, 48
+mov [resultado], al
+
+
+mov eax, 4
+mov ebx, 1
+mov ecx, msg1
+mov edx, Msg1Len
+int 0x80
+
+mov eax, 4
+mov ebx, 1
+mov ecx, resultado
+mov edx, resultadoLen
+int 0x80
+
+mov eax, 1
+mov eax, 0
+int 0x80
+
+```
+#### En esta ocasión el punto mas importante del código será el uso del  *```or```* así que solo se dará un enfoque detallado a esta linea dado que el resto del código ya se ha detallado en ocasiones pasadas
+
+El bloque a detallar es el siguiente:
+```python
+mov al, 2
+mov bl, 1
+
+or al, bl
+
+and al, 48
+mov [resultado], al
+```
+ ```or al, bl``` realiza una operación lógica OR entre los valores en los registros AL y BL. La operación OR establece el bit correspondiente en AL si cualquiera de los bits correspondientes en los registros AL o BL está establecido. De lo contrario, el bit en AL se establece en cero. En este caso, la operación OR resulta en que el bit menos significativo (LSB) de AL se establezca en 1.
+
+La instrucción and al, 48 realiza una operación lógica AND entre el valor en el registro AL y el número 48 (que se representa en binario como 00110000). La operación AND establece el bit correspondiente en AL en 1 si ambos bits correspondientes en AL y 48 están establecidos. De lo contrario, el bit en AL se establece en cero. En este caso, la operación AND borra todos los bits excepto los 6 bits más significativos (MSB) de AL, lo que resulta en que AL contenga el valor 48.
+
+
+## Resultados
+---
+
+El resultado se obtiene al realizar una operación OR entre los valores 2 y 1, lo que produce el valor 3 en binario (11 en binario). Luego, se aplica una operación AND con el valor 48 (en binario, 00110000), lo que resulta en el valor 48 (00110000 en binario). Este valor se almacena en la variable "resultado", y se muestra en la consola junto con el mensaje "El resultado es". Por lo tanto, la salida del programa sería:
+
+El resultado es 3
+
+## Análisis
+---
+Es importante tener en cuenta que la función "OR" no modifica ninguno de los operandos originales, sino que solo realiza la operación lógica y almacena el resultado en el destino especificado.
+
+
+## Conclusiones
+---
+La operación lógica OR en ensamblador es una herramienta importante para manipular valores binarios. Se utiliza para realizar operaciones bit a bit entre dos valores, donde el resultado es 1 si al menos uno de los bits de entrada es 1.
+## Referencias
+---
+*Assembly Programming Tutorial. (s. f.). https://www.tutorialspoint.com/assembly_programming/index.htm*
+
+
+</details>
