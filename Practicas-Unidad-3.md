@@ -303,7 +303,7 @@ El programa utiliza operaciones lógicas a nivel de bits para determinar si un n
 
 
 <details>
-    <summary>Practica 5, Estructuras de control - If/else</summary>
+    <summary>Practica 4, Estructuras de control - If/else</summary>
 
 ## Resumen
 ---
@@ -429,4 +429,90 @@ Es importante mencionar que el uso de la estructura if/else puede volverse más 
 
 </details>
 
+<details>
+    <summary>Practica 5, Estructuras de control - for</summary>
 
+## Resumen
+---
+En esta práctica se crear un programa haciendo uso de un *for* para hacer operaciones aritméticas y mostrar el resultado en la consola. 
+
+## Objetivo
+---
+Aprender y hacer uso de la estructura de control *for* por medio de un ejemplo practico 
+
+
+## Introducción
+---
+El programa utiliza instrucciones como mov, and, sub y add, así como llamadas al sistema, para realizar estas operaciones y al finalizar, obtener una suma de números impares (1 y 3).
+
+## Metodología
+---
+Descripción paso a paso del desarrollo de la siguiente práctica:
+```js
+section .bss
+resultado resb 1
+
+section .text
+global start
+
+_Start:
+mov ecx, 3
+mov eax, 0
+mov ebx, ecx
+
+for:
+and ecx, ebx
+jz suma
+sub ebx, 2
+
+suma:
+add eax, ecx
+loop for
+
+add eax, 48
+mov [resultado], eax
+
+mov eax, 4
+mov ebx, 1
+mov ecx, resultado
+mov edx, 1
+int 0x80
+
+mov eax, 1
+mov ebx, 0
+int 0x80
+```
+La primera instrucción "mov" establece el valor de "ecx" en 3, la segunda instrucción "mov" establece "eax" en 0 y la tercera instrucción "mov" establece "ebx" en el valor actual de "ecx", que es 3.
+
+Después comienza un bucle "for" que realiza dos operaciones: "and" y "sub". La primera instrucción "and" realiza una operación lógica AND bit a bit entre "ecx" y "ebx" y almacena el resultado en "ecx". La segunda instrucción "sub" resta 2 de "ebx".
+
+El bucle "for" se ejecuta mientras se cumpla la condición de que el resultado de la operación "and" sea igual a cero, lo que significa que no hay bits en común entre "ecx" y "ebx". Dentro del bucle, la instrucción "add" suma el valor actual de "ecx" a "eax" y la instrucción "loop" decrementa el registro "ecx" y salta de nuevo al comienzo del bucle "for" mientras "ecx" no sea cero.
+
+Cuando se sale del bucle "for", se añade 48 a "eax" y se almacena el resultado en la variable "resultado".
+
+
+
+## Resultados
+---
+El programa funciona correctamente y se obtiene la suma esperada
+
+
+## Análisis
+---
+En la primera iteración del bucle, el valor inicial de "ecx" es 3 y el valor inicial de "ebx" es también 3. La operación "and" entre "ecx" y "ebx" devuelve el valor 3, que se almacena en "ecx". Como el resultado de la operación "and" no es cero, se ejecuta la operación "sub" que resta 2 a "ebx", lo que hace que "ebx" tenga un valor de 1.
+
+En la segunda iteración del bucle, el valor actual de "ecx" es 3 y el valor actual de "ebx" es 1. La operación "and" entre "ecx" y "ebx" devuelve el valor 1, que se almacena en "ecx". Como el resultado de la operación "and" no es cero, se ejecuta la operación "sub" que resta 2 a "ebx", lo que hace que "ebx" tenga un valor de -1. …. *y así sucesivamente*.
+ 
+
+## Conclusiones
+---
+El bucle "for" es controlado por la instrucción "loop" y utiliza la operación lógica "and" para realizar la operación matemática. Después de cada iteración, se verifica si el resultado de la operación lógica es cero y, en caso afirmativo, el bucle se detiene.
+
+Finalmente, el resultado de la operación se almacena en una variable denominada "resultado" y se muestra en formato ASCII en la salida estándar utilizando la llamada al sistema "int 0x80" con el código de función adecuado.
+
+## Referencias 
+---
+*Assembly Programming Tutorial. (s. f.). https://www.tutorialspoint.com/assembly_programming/index.htm*
+
+
+</details>
