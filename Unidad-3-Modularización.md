@@ -32,7 +32,7 @@ En resumen, los procedimientos en lenguaje ensamblador con sintaxis Intel se uti
 
 ## 3.2 Macros
 ---
-En el lenguaje ensamblador con sintaxis Intel, una macro es una abreviatura para una secuencia de instrucciones. Las macros se utilizan para simplificar la escritura de código repetitivo y reducir el tamaño del código fuente.
+Una macro es una abreviatura para una secuencia de instrucciones. Las macros se utilizan para simplificar la escritura de código repetitivo y reducir el tamaño del código fuente.
 
 En la sintaxis Intel, las macros se definen utilizando la directiva "MACRO" seguida de un nombre descriptivo para la macro. Por ejemplo, el siguiente código define una macro llamada "suma":
 
