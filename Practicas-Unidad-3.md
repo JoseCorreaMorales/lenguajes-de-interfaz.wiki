@@ -519,7 +519,7 @@ Finalmente, el resultado de la operación se almacena en una variable denominada
 
 
 <details>
-    <summary>Practica 5, rutinas - Procedimiento</summary>
+    <summary>Practica 6, rutinas - Procedimiento</summary>
 
 ## Resumen
 ---
