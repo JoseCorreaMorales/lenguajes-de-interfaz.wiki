@@ -583,8 +583,13 @@ En resumen, la función "print" utiliza dos instrucciones de movimiento de datos
 
 ## Resultados
 ---
-Corresponde a los datos obtenidos experimentalmente y tratados estadísticamente. Lo ideal es que utilices tablas para organizar y resumir.
+El programa imprimirá el mensaje "Mensaje 1" en la pantalla del usuario, seguido de una nueva línea y un retorno de carro, y luego terminará. El segundo mensaje "Mensaje 2" no se imprimirá ya que no se llama a la función "print" con los parámetros correspondientes.
 
+ en general, la salida debería ser similar a la siguiente:
+
+```java
+Mensaje 1
+```
 
 ## Análisis
 ---
