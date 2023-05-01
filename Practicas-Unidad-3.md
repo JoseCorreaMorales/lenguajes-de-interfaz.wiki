@@ -516,3 +516,92 @@ Finalmente, el resultado de la operación se almacena en una variable denominada
 
 
 </details>
+
+
+<details>
+    <summary>Practica 5, rutinas - Procedimiento</summary>
+
+## Resumen
+---
+Este es un código en lenguaje ensamblador que imprime dos mensajes de texto en la pantalla utilizando interrupciones del sistema. Su objetivo es mostrar cómo funcionan las interrupciones del sistema en este lenguaje y es útil para principiantes en el aprendizaje de lenguaje ensamblador.
+
+## Objetivo
+---
+El objetivo del código es mostrar cómo imprimir dos mensajes de texto en la pantalla utilizando interrupciones del sistema en lenguaje ensamblador x86
+
+## Introducción
+---
+Este es un código escrito en lenguaje ensamblador x86 que utiliza la sintaxis de NASM. El objetivo del código es imprimir dos mensajes en la pantalla del usuario.
+
+## Metodología
+---
+#### A continuación la explicación a detalle del tema de procedimientos:
+
+```js
+section .data
+msg1 db "Mensaje 1", 10, 13
+msg2 db "Mensaje 2", 10, 13
+
+len1 equ $-msg1
+len2 equ $-msg2
+
+section .text
+
+print:
+mov eax, 4
+mov eax, 1
+int 0x80
+ret ; regresamos a donde fue llamada al función
+
+global _start
+_start:
+
+; no importa el orden de  los registros
+mov ecx, msg1
+mov edx, len1
+call print
+
+
+mov eax, 1
+mov eax, 0
+int 0x80
+```
+
+La función "print" es la encargada de imprimir una cadena de caracteres en la pantalla del usuario. A continuación se detallan las instrucciones que se ejecutan en esta función:
+
+mov eax, 4 corresponde al código de la llamada al sistema que permite escribir en la salida estándar.
+
+mov eax, 1 corresponde al descriptor de archivo estándar para la salida estándar.
+
+int 0x80 - Se realiza la interrupción del sistema
+
+ret - La función "print" devuelve el control a donde fue llamada utilizando la instrucción "ret".
+
+En resumen, la función "print" utiliza dos instrucciones de movimiento de datos para cargar el código de la llamada al sistema y el descriptor de archivo en los registros "eax". A continuación, se realiza la interrupción del sistema con el número 0x80 para ejecutar la llamada al sistema correspondiente y escribir la cadena de caracteres en la salida estándar. Por último, la función devuelve el control a donde fue llamada utilizando la instrucción "ret".
+
+
+
+## Resultados
+---
+Corresponde a los datos obtenidos experimentalmente y tratados estadísticamente. Lo ideal es que utilices tablas para organizar y resumir.
+
+
+## Análisis
+---
+Los procedimientos en lenguaje ensamblador permiten agrupar un conjunto de instrucciones y parámetros en una sola función reutilizable y organizada.
+
+Los parámetros se pasan a través de los registros o de la pila y los valores de retorno se almacenan en los registros específicos de retorno. Los procedimientos son una herramienta importante para modularizar el código y hacerlo más fácil de leer y mantener.
+
+
+## Conclusiones
+---
+Este es un código en lenguaje ensamblador x86 que imprime dos mensajes de texto en la pantalla utilizando interrupciones del sistema. Su objetivo es mostrar cómo funcionan las interrupciones del sistema en este lenguaje y es útil para el aprendizaje de lenguaje ensamblador.
+
+## Referencias
+---
+*Assembly Programming Tutorial. (s. f.). https://www.tutorialspoint.com/assembly_programming/index.htm*
+
+ 
+</details>
+
+
