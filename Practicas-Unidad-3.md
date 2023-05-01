@@ -609,4 +609,76 @@ Este es un código en lenguaje ensamblador x86 que imprime dos mensajes de texto
  
 </details>
 
+<details>
+    <summary>Practica 7, rutinas - Macro</summary>
 
+## Resumen
+---
+El código utiliza la macro "imprime" para imprimir un mensaje en la pantalla y luego finaliza el programa.
+
+## Objetivo
+---
+El objetivo del programa es demostrar cómo se puede utilizar una macro para imprimir mensajes en la pantalla en el lenguaje ensamblador x86.
+
+## Introducción
+---
+Este código es un programa de ensamblador x86 que define una macro llamada "imprime" que se encarga de imprimir mensajes en la pantalla y también define dos cadenas de caracteres en la sección de datos.
+
+## Metodología
+---
+#### Descripción paso a paso del desarrollo de la práctica utilizando una Macro:
+
+```js
+%macro imprime 2 
+mov eax, 4
+mov ebx, 1
+mov ecx, %1 
+mov edx, %2
+int 0x80
+%endmacro
+
+section .data
+msg1 db "Mensaje 1", 10, 13
+msg2 db "Mensaje 2", 10, 13
+
+len1 equ $-msg1
+len2 equ $-msg2
+
+section .bss
+
+section .text
+
+global _start
+_start:
+
+imprime msg1, len1
+
+
+mov eax, 1
+mov ebx, 0
+int 0x80
+```
+Este código de ensamblador x86 muestra una implementación básica de una macro para imprimir mensajes en la pantalla utilizando llamadas al sistema de Linux. La macro "imprime" es definida con dos argumentos: el primer argumento representa la dirección de la cadena de caracteres que se desea imprimir, mientras que el segundo argumento indica la longitud de la cadena. La macro utiliza las instrucciones de ensamblador para cargar los valores correspondientes a los registros EAX, EBX, ECX y EDX antes de invocar la interrupción del sistema 0x80, que es la forma en que se realiza una llamada al sistema en Linux.
+
+El programa define dos cadenas de caracteres en la sección de datos y utiliza la macro "imprime" para imprimir la cadena "Mensaje 1". A continuación, el programa utiliza las instrucciones de ensamblador para cargar los valores correspondientes a los registros EAX, EBX y la interrupción del sistema 0x80 para finalizar el programa.
+
+
+## Resultados
+---
+La salida del programa será la impresión del mensaje "Mensaje 1" en la pantalla, seguido de la finalización del programa. Por lo tanto, en la salida del programa, solo se verá el mensaje "Mensaje 1" en la pantalla, y luego el programa finalizará sin imprimir nada más en la pantalla.
+
+## Análisis
+---
+La macro "imprime" utiliza las llamadas al sistema de Linux para imprimir mensajes en la pantalla. El programa utiliza la macro para imprimir la cadena de caracteres "Mensaje 1" y luego finaliza el programa.
+
+
+## Conclusiones
+---
+El código muestra cómo se puede utilizar una macro para imprimir mensajes en la pantalla en el lenguaje ensamblador x86 y también demuestra cómo se puede finalizar un programa en este lenguaje.
+
+## Referencias
+---
+*Assembly Programming Tutorial. (s. f.). https://www.tutorialspoint.com/assembly_programming/index.htm*
+
+ 
+</details>
