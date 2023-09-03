@@ -1,1 +1,1 @@
-Welcome to the lenguajes-de-interfaz wiki! uwu
+Welcome to the lenguajes-de-interfaz wiki! 
